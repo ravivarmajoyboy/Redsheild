@@ -12,6 +12,7 @@ RedShield - end-to-end pipeline.
 Run: python main.py
 """
 import sys
+import os
 import numpy as np
 import joblib
 
@@ -73,6 +74,7 @@ def main():
     bb_hard_rate = blackbox_evasion_rate(hardened, X_adv_bb_hard, threshold=hardened_threshold)
 
     status("Saving models...")
+    os.makedirs("../models", exist_ok=True)
     joblib.dump(baseline, "../models/baseline_gbm.joblib")
     joblib.dump(hardened, "../models/hardened_gbm.joblib")
 

@@ -18,7 +18,7 @@ import shap
 from data import FEATURE_COLUMNS
 from baseline_model import load_splits, best_threshold
 
-BASE = Path("/home/claude/redshield")
+BASE = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE / "models" / "hardened_gbm.joblib"
 OUT_PATH = BASE / "results" / "audit_trail.json"
 

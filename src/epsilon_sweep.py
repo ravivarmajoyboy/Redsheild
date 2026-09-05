@@ -11,6 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import os
 import joblib
 
 from data import FEATURE_COLUMNS
@@ -19,8 +20,8 @@ from surrogate import train_surrogate
 from attack import pgd_attack, evasion_success_rate
 
 EPSILONS = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0]
-RESULTS_PATH = "/home/claude/redshield/results/epsilon_sweep.json"
-PLOT_PATH = "/home/claude/redshield/results/epsilon_sweep.png"
+RESULTS_PATH = "../results/epsilon_sweep.json"
+PLOT_PATH = "../results/epsilon_sweep.png"
 
 
 def sweep():
@@ -28,8 +29,8 @@ def sweep():
     feature_mean = X_train.mean(axis=0)
     feature_std = X_train.std(axis=0) + 1e-6
 
-    baseline = joblib.load("/home/claude/redshield/models/baseline_gbm.joblib")
-    hardened = joblib.load("/home/claude/redshield/models/hardened_gbm.joblib")
+    baseline = joblib.load("../models/baseline_gbm.joblib")
+    hardened = joblib.load("../models/hardened_gbm.joblib")
 
     baseline_t = best_threshold(baseline, X_test, y_test)
     hardened_t = best_threshold(hardened, X_test, y_test)
@@ -58,6 +59,7 @@ def sweep():
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
+    os.makedirs("../results", exist_ok=True)
     plt.savefig(PLOT_PATH, dpi=150)
 
     import json

@@ -82,7 +82,9 @@ def generate_dataset(n_samples: int = 20000, fraud_rate: float = 0.06, seed: int
 
 
 if __name__ == "__main__":
+    import os
     df = generate_dataset()
-    df.to_csv("/home/claude/redshield/data/transactions.csv", index=False)
+    os.makedirs("../data", exist_ok=True)
+    df.to_csv("../data/transactions.csv", index=False)
     print(f"Generated {len(df)} rows, fraud rate = {df['is_fraud'].mean():.4f}")
     print(df.head())

@@ -1,4 +1,4 @@
-# RedShield: Adversarially-Hardened AI Risk Engine
+# REDSHEILD: Adversarially-Hardened AI Risk Engine
 
 > Every AI risk model has blind spots. RedShield finds its own before fraudsters do.
 

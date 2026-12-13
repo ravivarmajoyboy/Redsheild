@@ -6,7 +6,7 @@
 
 Most AI fraud/risk models are trained once, validated on a held-out test
 set, and deployed as-is. Nobody checks whether the model survives contact
-with an *adaptive* attacker — someone actively probing it for weaknesses,
+with an *adaptive* attacker someone actively probing it for weaknesses,
 the way real fraud rings operate against production systems. A model can
 post 90%+ accuracy on paper and still let the majority of fraud through
 once an attacker starts making small, realistic tweaks to a transaction.
